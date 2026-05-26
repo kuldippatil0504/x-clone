@@ -1,0 +1,81 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-primary: #1d9bf0;
+  --color-primary-hover: #1a8cd8;
+  --color-background-dark: #000000;
+  --color-background-light: #ffffff;
+  --color-surface-dark: #16181c;
+  --color-surface-light: #f7f9f9;
+  --color-border-dark: #2f3336;
+  --color-border-light: #eff3f4;
+  --color-secondary-text: #71767b;
+  
+  --radius-xl: 1rem;
+  --radius-2xl: 1.5rem;
+}
+
+:root {
+  --background: #ffffff;
+  --foreground: #0f1419;
+  --surface: #f7f9f9;
+  --surface-hover: #eff3f4;
+  --border: #eff3f4;
+  --primary: #1d9bf0;
+  --secondary: #71767b;
+}
+
+.dark {
+  --background: #000000;
+  --foreground: #e7e9ea;
+  --surface: #16181c;
+  --surface-hover: #1d1f23;
+  --border: #2f3336;
+  --primary: #1d9bf0;
+  --secondary: #71767b;
+}
+
+@layer base {
+  * {
+    @apply border-[var(--border)];
+  }
+  body {
+    @apply bg-[var(--background)] text-[var(--foreground)] antialiased pb-20 sm:pb-0;
+    font-feature-settings: "ss01", "ss02", "cv01", "cv11";
+  }
+}
+
+@layer components {
+  .sidebar-item {
+    @apply flex items-center gap-4 p-3 rounded-full transition-colors duration-200 hover:bg-black/5 dark:hover:bg-white/10 w-fit text-xl;
+  }
+  
+  .primary-button {
+    @apply bg-primary hover:bg-primary-hover text-white font-bold py-2 px-6 rounded-full transition-all duration-200 disabled:opacity-50;
+  }
+
+  .glass-card {
+    @apply bg-white/80 dark:bg-black/80 backdrop-blur-md border border-[var(--border)];
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  @apply bg-transparent;
+}
+::-webkit-scrollbar-thumb {
+  @apply bg-neutral-300 dark:bg-neutral-800 rounded-full;
+}
