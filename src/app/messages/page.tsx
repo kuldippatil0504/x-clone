@@ -5,10 +5,10 @@ import { Settings, Mail, Search, Send, ArrowLeft, Image as ImageIcon, Smile, Mor
 import Image from "next/image";
 import Link from "next/link";
 import { useSearchParams, useRouter } from "next/navigation";
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef, Suspense } from "react";
 import { cn } from "@/lib/utils";
 
-export default function MessagesPage() {
+function MessagesContent() {
   const store = useNexusStore();
   const searchParams = useSearchParams();
   const router = useRouter();
@@ -235,5 +235,20 @@ export default function MessagesPage() {
         )}
       </div>
     </div>
+  );
+}
+
+export default function MessagesPage() {
+  return (
+    <Suspense fallback={
+      <div className="flex h-screen w-full items-center justify-center">
+        <div className="animate-pulse flex flex-col items-center">
+          <div className="h-12 w-12 bg-[var(--surface)] rounded-full mb-4"></div>
+          <div className="h-4 w-32 bg-[var(--surface)] rounded"></div>
+        </div>
+      </div>
+    }>
+      <MessagesContent />
+    </Suspense>
   );
 }
